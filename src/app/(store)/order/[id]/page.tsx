@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Magnetic, Reveal } from "@/components/fx";
 import { Arrow, Check, Coin, Truck } from "@/components/icons";
 import { cedi, getProduct, img } from "@/lib/data";
-import { STATUSES, statusIndex } from "@/lib/orders";
+import { STATUSES, statusIndex, statusLabel } from "@/lib/orders";
 import { useStore } from "@/lib/store";
 
 
@@ -64,7 +64,7 @@ export default function OrderPage() {
       <Reveal className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="text-sm text-mute">Order #{o.id} · {new Date(o.placedAt).toLocaleString("en-GB")}</p>
-          <h1 className="mt-2 font-display text-5xl tracking-tight md:text-6xl">{s === 4 ? <>Delivered. <em className="text-flare">Enjoy!</em></> : <>Thank you — it&apos;s <em className="text-flare">on its way.</em></>}</h1>
+          <h1 className="mt-2 font-display text-5xl tracking-tight md:text-6xl">{s < 0 ? <>This order was <em className="text-flare">cancelled.</em></> : s === 4 ? <>Delivered. <em className="text-flare">Enjoy!</em></> : <>Thank you — it&apos;s <em className="text-flare">on its way.</em></>}</h1>
         </div>
         <div className="flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-white">
           <Coin className="text-amber" /> <b>+{o.coinsEarned}</b> ShopCoins earned
@@ -88,7 +88,7 @@ export default function OrderPage() {
             <Truck width={18} />
           </div>
           <div className="absolute left-4 top-4 rounded-2xl bg-white/90 px-4 py-3 text-sm backdrop-blur">
-            <p className="font-semibold">{STATUSES[s]}</p>
+            <p className="font-semibold">{statusLabel(s)}</p>
             <p className="text-xs text-mute">{s < 4 ? `ETA ${o.slot}` : "Left at your door"}</p>
           </div>
         </Reveal>

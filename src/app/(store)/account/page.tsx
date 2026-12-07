@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Reveal } from "@/components/fx";
 import { Arrow, Check, Close } from "@/components/icons";
 import { cedi, getProduct, img } from "@/lib/data";
-import { STATUSES, statusIndex } from "@/lib/orders";
+import { statusIndex, statusLabel } from "@/lib/orders";
 import { useStore } from "@/lib/store";
 
 const CHANNELS = ["Email", "SMS", "Push", "In-app"] as const;
@@ -78,7 +78,7 @@ export default function Account() {
                       <p className="font-semibold">#{o.id}</p>
                       <p className="text-xs text-mute">{new Date(o.placedAt).toLocaleDateString("en-GB")} · {o.items.length} item(s) · {cedi(o.total)}</p>
                     </div>
-                    <span className={`rounded-full px-3 py-1 text-xs font-semibold ${s === 4 ? "bg-emerald-100 text-emerald-800" : "bg-amber/15 text-amber"}`}>{STATUSES[s]}</span>
+                    <span className={`rounded-full px-3 py-1 text-xs font-semibold ${s === 4 ? "bg-emerald-100 text-emerald-800" : "bg-amber/15 text-amber"}`}>{statusLabel(s)}</span>
                     <Arrow width={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </Link>
                 </li>
