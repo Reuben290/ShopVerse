@@ -175,7 +175,7 @@ export default function Nav() {
 
   useEffect(() => setMobile(false), [path]);
 
-  const overDark = (path === "/" || path === "/rewards") && !scrolled;
+  const overDark = ["/", "/rewards", "/admin"].includes(path) && !scrolled;
   const iconBtn = `relative grid h-10 w-10 place-items-center rounded-full transition-colors ${overDark ? "hover:bg-white/10" : "hover:bg-black/5"}`;
 
   return (
