@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0d0d0f;
+  --color-ink-2: #17171b;
+  --color-ink-3: #24242a;
+  --color-paper: #fbf8f2;
+  --color-cream: #f2ece1;
+  --color-sand: #e4dccd;
+  --color-forest: #12332b;
+  --color-forest-2: #1b463b;
+  --color-flare: #ff3d6e;
+  --color-amber: #e8883a;
+  --color-mute: #8a857c;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-flare);
+  color: white;
+}
+
+/* Hide native cursor only when our custom cursor is active (fine pointers) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Marquee ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+.marquee-slow {
+  animation: marquee 48s linear infinite reverse;
+}
+
+/* ---------- Spotlight ---------- */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 40%),
+    rgba(255, 61, 110, 0.22),
+    rgba(232, 136, 58, 0.08) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.4s;
+}
+
+/* Card-level glow that follows the cursor */
+.glow {
+  position: relative;
+}
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    300px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.35),
+    transparent 60%
+  );
+  mix-blend-mode: soft-light;
+}
+.glow:hover::after {
+  opacity: 1;
+}
+
+/* ---------- Buttons: hover feedback ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.25s var(--ease-out-expo),
+    box-shadow 0.25s,
+    background-color 0.25s,
+    color 0.25s;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-out-expo);
+}
+.btn:hover::before {
+  transform: none;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-flare);
+  outline-offset: 3px;
+}
+.btn-primary {
+  background: var(--color-flare);
+  color: white;
+  box-shadow: 0 10px 30px -10px rgba(255, 61, 110, 0.7);
+}
+.btn-primary::before {
+  background: var(--color-ink);
+}
+.btn-light {
+  background: white;
+  color: var(--color-ink);
+}
+.btn-light::before {
+  background: var(--color-flare);
+}
+.btn-light:hover {
+  color: white;
+}
+.btn-dark {
+  background: var(--color-ink);
+  color: white;
+}
+.btn-dark::before {
+  background: var(--color-flare);
+}
+.btn-ghost {
+  border: 1px solid currentColor;
+  background: transparent;
+}
+.btn-ghost::before {
+  background: currentColor;
+  opacity: 0.1;
+}
+.btn .arrow {
+  transition: transform 0.35s var(--ease-out-expo);
+}
+.btn:hover .arrow {
+  transform: translate(3px, -3px) rotate(0deg);
+}
+
+/* Link underline hover */
+.ulink {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.35s var(--ease-out-expo);
+}
+.ulink:hover {
+  background-size: 100% 1px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  transition: all 0.2s;
+}
+.chip:hover {
+  border-color: var(--color-ink);
+}
+.chip[data-on="true"] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: white;
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+}
+
+@keyframes floaty {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.pop {
+  animation: pop 0.4s var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
