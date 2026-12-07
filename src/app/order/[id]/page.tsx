@@ -21,7 +21,7 @@ function Confetti() {
           className="absolute top-[-10px] h-3 w-2 rounded-sm"
           style={{
             left: `${(i * 37) % 100}%`,
-            background: ["#ff3d6e", "#e8883a", "#12332b", "#f2ece1"][i % 4],
+            background: ["#6d5df5", "#f5a54a", "#2a2470", "#f2ece1"][i % 4],
             animation: `fall ${2.2 + (i % 5) * 0.4}s ${(i % 8) * 0.08}s cubic-bezier(.2,.6,.4,1) forwards`,
             transform: `rotate(${i * 30}deg)`,
           }}
@@ -77,9 +77,9 @@ export default function OrderPage() {
           <svg viewBox="0 0 160 100" className="absolute inset-0 h-full w-full" aria-hidden>
             <path d="M0 70 Q50 55 80 68 T160 55" stroke="#fff" strokeWidth="3" fill="none" />
             <path d="M30 0 L50 100M110 0 Q100 50 120 100M0 30 H160" stroke="#fff" strokeWidth="2" fill="none" />
-            <path id="route" d="M20 85 C 50 80, 45 40, 80 45 S 120 20, 140 20" stroke="#0d0d0f" strokeWidth="1.6" strokeDasharray="3 3" fill="none" />
-            <circle cx="20" cy="85" r="3" fill="#0d0d0f" />
-            <circle cx="140" cy="20" r="4" fill="#ff3d6e" />
+            <path id="route" d="M20 85 C 50 80, 45 40, 80 45 S 120 20, 140 20" stroke="#121733" strokeWidth="1.6" strokeDasharray="3 3" fill="none" />
+            <circle cx="20" cy="85" r="3" fill="#121733" />
+            <circle cx="140" cy="20" r="4" fill="#6d5df5" />
           </svg>
           <div
             className="absolute grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-white shadow-xl transition-all duration-1000"

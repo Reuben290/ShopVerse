@@ -14,11 +14,11 @@ const PAYMENTS = [
   { id: "mtn", label: "MTN MoMo", sub: "Approve on your phone", color: "#ffcc00", momo: true },
   { id: "telecel", label: "Telecel Cash", sub: "Approve on your phone", color: "#e60000", momo: true },
   { id: "at", label: "AT Money", sub: "Approve on your phone", color: "#0057b8", momo: true },
-  { id: "card", label: "Card", sub: "Visa, Mastercard · via Paystack", color: "#0d0d0f" },
+  { id: "card", label: "Card", sub: "Visa, Mastercard · via Paystack", color: "#121733" },
   { id: "paypal", label: "PayPal", sub: "For international buyers", color: "#003087" },
   { id: "wallet", label: "Apple / Google Pay", sub: "One tap", color: "#555" },
-  { id: "bnpl", label: "Pay in 4", sub: "Buy now, pay later · 0% interest", color: "#e8883a" },
-  { id: "cod", label: "Cash on delivery", sub: "Pay the rider · cash or MoMo", color: "#12332b" },
+  { id: "bnpl", label: "Pay in 4", sub: "Buy now, pay later · 0% interest", color: "#f5a54a" },
+  { id: "cod", label: "Cash on delivery", sub: "Pay the rider · cash or MoMo", color: "#2a2470" },
 ];
 
 const SLOTS = ["Tomorrow · 9am–12pm", "Tomorrow · 12pm–4pm", "Tomorrow · 4pm–8pm", "Saturday · 10am–2pm"];

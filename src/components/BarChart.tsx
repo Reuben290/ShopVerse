@@ -29,7 +29,7 @@ export default function BarChart({ data, format, dark }: { data: { label: string
           >
             <div
               className="w-full max-w-7 rounded-t-[4px] transition-all duration-300"
-              style={{ height: `${(d.value / max) * 100}%`, background: "#ff3d6e", opacity: hover === null || hover === i ? 1 : 0.45 }}
+              style={{ height: `${(d.value / max) * 100}%`, background: "#6d5df5", opacity: hover === null || hover === i ? 1 : 0.45 }}
             />
             {hover === i && (
               <div className="absolute bottom-full z-10 mb-2 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1.5 text-xs text-white shadow-lg" style={{ bottom: `${(d.value / max) * 100}%` }}>

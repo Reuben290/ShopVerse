@@ -52,7 +52,7 @@ export default function Home() {
             <Reveal delay={80}>
               <h1 className="mt-6 font-display text-[clamp(3rem,7.5vw,6.5rem)] font-light leading-[0.95] tracking-tight">
                 Shop the <br />
-                whole <em className="font-normal text-flare">verse.</em>
+                whole <em className="font-normal text-coral">verse.</em>
               </h1>
             </Reveal>
             <Reveal delay={160}>
@@ -126,7 +126,7 @@ export default function Home() {
       {/* ---------------- RIBBONS ---------------- */}
       <div className="relative z-10 -mt-6 overflow-hidden py-6">
         <Ribbon tone="bg-flare text-white" tilt="-rotate-[1.5deg] scale-105" />
-        <Ribbon tone="bg-amber text-ink absolute inset-x-0 top-6 -z-10" tilt="rotate-[1.5deg] scale-105" reverse />
+        <Ribbon tone="bg-coral text-white absolute inset-x-0 top-6 -z-10" tilt="rotate-[1.5deg] scale-105" reverse />
       </div>
 
       {/* ---------------- CATEGORIES ---------------- */}
@@ -170,7 +170,7 @@ export default function Home() {
             <div>
               <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber"><Bolt width={14} height={14} /> Flash sale</p>
               <h2 className="mt-2 font-display text-5xl leading-none tracking-tight md:text-6xl">
-                Gone at <em className="text-flare">midnight.</em>
+                Gone at <em className="text-coral">midnight.</em>
               </h2>
             </div>
             <Countdown />
@@ -313,7 +313,7 @@ export default function Home() {
       {/* ---------------- REVIEWS ---------------- */}
       <section className="overflow-hidden bg-ink py-24 text-white">
         <Reveal className="mx-auto mb-12 max-w-7xl px-6">
-          <h2 className="font-display text-5xl tracking-tight md:text-6xl">Loved, and <em className="text-flare">reviewed.</em></h2>
+          <h2 className="font-display text-5xl tracking-tight md:text-6xl">Loved, and <em className="text-coral">reviewed.</em></h2>
           <p className="mt-3 flex items-center gap-2 text-white/60"><Star className="text-amber" width={18} /> 4.9 average from 48,000+ verified reviews</p>
         </Reveal>
         <div className="flex w-max gap-4 marquee [animation-duration:60s] hover:[animation-play-state:paused]">

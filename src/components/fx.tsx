@@ -271,7 +271,7 @@ export function BackToTop() {
         >
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 56 56">
             <circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="2" />
-            <circle cx="28" cy="28" r="22" fill="none" stroke="#ff3d6e" strokeWidth="2" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - p)} className="transition-[stroke] group-hover:stroke-white" />
+            <circle cx="28" cy="28" r="22" fill="none" stroke="#6d5df5" strokeWidth="2" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - p)} className="transition-[stroke] group-hover:stroke-white" />
           </svg>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="transition-transform duration-300 group-hover:-translate-y-0.5">
             <path d="M12 19V5M5 12l7-7 7 7" />

@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0d0d0f;
-  --color-ink-2: #17171b;
-  --color-ink-3: #24242a;
+  --color-ink: #121733;
+  --color-ink-2: #1a2044;
+  --color-ink-3: #262d5a;
   --color-paper: #fbf8f2;
   --color-cream: #f2ece1;
   --color-sand: #e4dccd;
-  --color-forest: #12332b;
-  --color-forest-2: #1b463b;
-  --color-flare: #ff3d6e;
-  --color-amber: #e8883a;
-  --color-mute: #8a857c;
+  --color-forest: #2a2470;
+  --color-forest-2: #3a3290;
+  --color-flare: #6d5df5;
+  --color-amber: #f5a54a;
+  --color-mute: #77748a;
+  --color-coral: #f46a55;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
@@ -88,8 +89,8 @@ body {
   pointer-events: none;
   background: radial-gradient(
     520px circle at var(--mx, 50%) var(--my, 40%),
-    rgba(255, 61, 110, 0.22),
-    rgba(232, 136, 58, 0.08) 40%,
+    rgba(109, 93, 245, 0.22),
+    rgba(244, 106, 85, 0.08) 40%,
     transparent 70%
   );
   transition: opacity 0.4s;
@@ -159,7 +160,7 @@ body {
 .btn-primary {
   background: var(--color-flare);
   color: white;
-  box-shadow: 0 10px 30px -10px rgba(255, 61, 110, 0.7);
+  box-shadow: 0 10px 30px -10px rgba(109, 93, 245, 0.7);
 }
 .btn-primary::before {
   background: var(--color-ink);

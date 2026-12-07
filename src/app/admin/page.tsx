@@ -36,7 +36,7 @@ export default function Admin() {
     <Spotlight className="min-h-screen bg-ink pb-24 pt-36 text-white">
       <div className="mx-auto max-w-7xl px-6">
         <p className="text-sm text-white/50">Role: Super admin</p>
-        <h1 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">Admin <em className="text-flare">console</em></h1>
+        <h1 className="mt-2 font-display text-5xl tracking-tight md:text-7xl">Admin <em className="text-coral">console</em></h1>
 
         <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[["GMV (Dec, MTD)", cedi(365000)], ["Active sellers", "1,214"], ["Open disputes", "17"], ["Commission (Dec)", cedi(36500)]].map(([l, v], i) => (

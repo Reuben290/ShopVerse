@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <h3 className="font-display text-4xl leading-tight">
-              Style notes &amp; <em className="text-flare">early</em> access.
+              Style notes &amp; <em className="text-coral">early</em> access.
             </h3>
             <p className="mt-3 max-w-sm text-white/60">Drops, flash sales and double-coin weekends. One email a week, unsubscribe anytime.</p>
             <form

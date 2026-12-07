@@ -9,14 +9,14 @@ import { BADGES, cedi, img, products, TIERS } from "@/lib/data";
 import { useStore } from "@/lib/store";
 
 const PRIZES = [
-  { label: "10 coins", coins: 10, odds: 30, color: "#ff3d6e" },
-  { label: "25 coins", coins: 25, odds: 25, color: "#12332b" },
-  { label: "50 coins", coins: 50, odds: 18, color: "#e8883a" },
-  { label: "Free delivery", code: "FREESHIP", odds: 12, color: "#0d0d0f" },
-  { label: "100 coins", coins: 100, odds: 8, color: "#ff3d6e" },
-  { label: "10% off", code: "WELCOME10", odds: 5, color: "#12332b" },
-  { label: "250 coins", coins: 250, odds: 1.5, color: "#e8883a" },
-  { label: "500 coins", coins: 500, odds: 0.5, color: "#0d0d0f" },
+  { label: "10 coins", coins: 10, odds: 30, color: "#6d5df5" },
+  { label: "25 coins", coins: 25, odds: 25, color: "#2a2470" },
+  { label: "50 coins", coins: 50, odds: 18, color: "#f5a54a" },
+  { label: "Free delivery", code: "FREESHIP", odds: 12, color: "#121733" },
+  { label: "100 coins", coins: 100, odds: 8, color: "#6d5df5" },
+  { label: "10% off", code: "WELCOME10", odds: 5, color: "#2a2470" },
+  { label: "250 coins", coins: 250, odds: 1.5, color: "#f5a54a" },
+  { label: "500 coins", coins: 500, odds: 0.5, color: "#121733" },
 ];
 
 const CHALLENGES = [
@@ -75,7 +75,7 @@ function Wheel() {
       <div className="relative mx-auto h-[300px] w-[300px] sm:h-[360px] sm:w-[360px]">
         <div className="absolute left-1/2 top-[-6px] z-10 h-0 w-0 -translate-x-1/2 border-x-[14px] border-t-[24px] border-x-transparent border-t-white drop-shadow" />
         <div
-          className="h-full w-full rounded-full border-[6px] border-white/80 shadow-[0_30px_80px_-20px_rgba(255,61,110,.5)]"
+          className="h-full w-full rounded-full border-[6px] border-white/80 shadow-[0_30px_80px_-20px_rgba(109,93,245,.5)]"
           style={{ background: `conic-gradient(${gradient})`, transform: `rotate(${rot}deg)`, transition: spinning ? "transform 4.2s cubic-bezier(.12,.8,.18,1)" : "none" }}
         >
           {PRIZES.map((p, i) => (
@@ -91,7 +91,7 @@ function Wheel() {
         </Magnetic></div>
       </div>
       <div>
-        <h2 className="font-display text-5xl">Daily <em className="text-flare">spin</em></h2>
+        <h2 className="font-display text-5xl">Daily <em className="text-coral">spin</em></h2>
         <p className="mt-3 text-white/65">One free spin a day. No purchase needed, nothing hidden. Here are the exact odds:</p>
         <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
           {PRIZES.map((p) => (
