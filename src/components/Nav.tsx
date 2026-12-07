@@ -188,7 +188,7 @@ export default function Nav() {
         </div>
         <div className={`mx-auto mt-2 flex max-w-7xl items-center gap-2 rounded-full px-3 py-2 transition-all duration-500 sm:px-4 ${scrolled ? "mx-3 border border-black/5 bg-paper/80 shadow-[0_10px_40px_-15px_rgba(0,0,0,.25)] backdrop-blur-xl xl:mx-auto" : ""}`}>
           <Link href="/" className="mr-2 flex items-center gap-2 text-lg font-bold tracking-tight" aria-label="ShopVerse home">
-            <Logo className={`h-8 w-8 ${overDark ? "text-white [&>circle]:fill-white/10" : "text-ink"}`} />
+            <Logo className="h-9 w-9 shadow-md" />
             <span>Shop<span className="font-display italic font-medium text-flare">Verse</span></span>
           </Link>
 

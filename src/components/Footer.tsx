@@ -53,7 +53,7 @@ export default function Footer() {
         </div>
         <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-sm text-white/50 md:flex-row md:items-center">
           <div className="flex items-center gap-2">
-            <Logo className="h-6 w-6 text-white/10" /> © 2026 ShopVerse. Made in Accra.
+            <Logo className="h-7 w-7" /> © 2026 ShopVerse. Made in Accra.
           </div>
           <div className="flex flex-wrap gap-2">
             {["MTN MoMo", "Telecel Cash", "AT Money", "Visa", "Mastercard", "PayPal"].map((m) => (

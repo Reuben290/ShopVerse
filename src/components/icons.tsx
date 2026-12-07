@@ -85,8 +85,6 @@ export const Fire = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M12 21c4 0 7-2.7 7-6.5 0-4.5-4-6.5-4.5-10.5C11 6 9.5 9 9.5 11c-1-.5-1.5-1.8-1.5-3C6 9.5 5 12 5 14.5 5 18.3 8 21 12 21Z" /></svg>
 );
 export const Logo = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 32 32" className={className} aria-hidden>
-    <circle cx="16" cy="16" r="15" fill="currentColor" />
-    <path d="M10 12.5c0-2 1.8-3.5 4.6-3.5 2 0 3.6.6 4.9 1.7l-1.4 2c-1-.8-2.2-1.2-3.4-1.2-1.2 0-1.9.5-1.9 1.2 0 2.3 7.4 1 7.4 6 0 2.2-1.9 3.8-5 3.8-2.3 0-4.3-.8-5.7-2.2l1.5-2c1.1 1 2.6 1.7 4.1 1.7 1.4 0 2.1-.5 2.1-1.3 0-2.5-7.2-1.1-7.2-6.2Z" fill="#ff3d6e" />
-  </svg>
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src="/logo.png" alt="" width={64} height={64} className={`rounded-[22%] object-contain ${className}`} />
 );
