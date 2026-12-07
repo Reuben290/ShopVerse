@@ -175,7 +175,7 @@ export default function Nav() {
 
   useEffect(() => setMobile(false), [path]);
 
-  const overDark = ["/", "/rewards", "/admin"].includes(path) && !scrolled;
+  const overDark = ["/", "/rewards"].includes(path) && !scrolled;
   const iconBtn = `relative grid h-10 w-10 place-items-center rounded-full transition-colors ${overDark ? "hover:bg-white/10" : "hover:bg-black/5"}`;
 
   return (
@@ -230,7 +230,7 @@ export default function Nav() {
               </div>
             </Dropdown>
             <Link href="/rewards" className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${overDark ? "hover:bg-white/10" : "hover:bg-black/5"}`}>Rewards</Link>
-            <Link href="/seller" className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${overDark ? "hover:bg-white/10" : "hover:bg-black/5"}`}>Sell</Link>
+            <Link href="/manage" className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${overDark ? "hover:bg-white/10" : "hover:bg-black/5"}`}>Sell</Link>
           </nav>
 
           <button
@@ -261,8 +261,7 @@ export default function Nav() {
                   ["/account", "Orders & tracking"],
                   ["/wishlist", "Wishlist"],
                   ["/rewards", "Rewards & badges"],
-                  ["/seller", "Seller centre"],
-                  ["/admin", "Admin console"],
+                  ["/manage", "Shop manager"],
                 ].map(([h, l]) => (
                   <Link key={h} href={h} className="block rounded-xl px-3 py-2 transition hover:bg-cream">{l}</Link>
                 ))}
@@ -287,9 +286,8 @@ export default function Nav() {
               <Link key={c.id} href={`/shop?category=${c.id}`} className="rounded-2xl bg-white p-3 font-medium">{c.label}</Link>
             ))}
             <Link href="/rewards" className="rounded-2xl bg-ink p-3 font-medium text-white">Rewards</Link>
-            <Link href="/seller" className="rounded-2xl bg-flare p-3 font-medium text-white">Sell on ShopVerse</Link>
+            <Link href="/manage" className="rounded-2xl bg-flare p-3 font-medium text-white">Shop manager</Link>
             <Link href="/account" className="rounded-2xl bg-white p-3 font-medium">My orders</Link>
-            <Link href="/admin" className="rounded-2xl bg-white p-3 font-medium">Admin</Link>
           </div>
         </div>
       </header>

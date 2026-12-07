@@ -17,6 +17,12 @@ export type Order = {
   slot: string;
   placedAt: number;
   coinsEarned: number;
+  customer: { name: string; phone: string; email: string };
+  reference: string;
+  /** paid = confirmed by Paystack; cod = pay on delivery; demo = simulated payment */
+  paymentState: "paid" | "cod" | "demo";
+  /** Index into STATUSES once a manager has moved the order manually. */
+  status?: number;
 };
 
 type State = {
@@ -73,6 +79,7 @@ type Ctx = State & {
   markSpun: () => void;
   award: (badge: string) => void;
   placeOrder: (o: Omit<Order, "id" | "placedAt" | "coinsEarned">) => Order;
+  setOrderStatus: (id: string, status: number) => void;
   setGamification: (on: boolean) => void;
 };
 
@@ -181,7 +188,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     placeOrder: (o) => {
       const order: Order = {
         ...o,
-        id: "SV" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+        id: o.reference,
         placedAt: Date.now(),
         coinsEarned: Math.floor(o.total),
       };
@@ -195,6 +202,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       }));
       return order;
     },
+    setOrderStatus: (id, status) => setS((st) => ({ ...st, orders: st.orders.map((o) => (o.id === id ? { ...o, status } : o)) })),
     setGamification: (on) => setS((st) => ({ ...st, gamification: on })),
   };
 

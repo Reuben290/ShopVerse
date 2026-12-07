@@ -54,7 +54,7 @@ export default function OrderPage() {
       </div>
     );
 
-  const s = statusIndex(o.placedAt, now);
+  const s = statusIndex(o, now);
   const fresh = now - o.placedAt < 10000;
   const progress = s / 4;
 
@@ -106,13 +106,13 @@ export default function OrderPage() {
                 <div>
                   <p className={`font-medium ${i <= s ? "" : "text-mute"}`}>{st}</p>
                   <p className="text-xs text-mute">
-                    {["Order received", `Paid with ${o.payment}`, "Seller is packing your items", "With your rider", o.address][i]}
+                    {["Order received", o.paymentState === "cod" ? "Pay the rider on delivery" : `Paid with ${o.payment}${o.paymentState === "demo" ? " (demo)" : ""}`, "Seller is packing your items", "With your rider", o.address][i]}
                   </p>
                 </div>
               </li>
             ))}
           </ol>
-          <p className="mt-4 text-xs text-mute">Demo: status advances every 20 seconds.</p>
+          <p className="mt-4 text-xs text-mute">{o.status === undefined ? "Demo: status advances every 20 seconds until the shop updates it." : "Updated by the shop."}</p>
         </Reveal>
       </div>
 

@@ -10,16 +10,37 @@ import { cedi, getProduct, img } from "@/lib/data";
 import { COINS_PER_CEDI, COUPONS, totals } from "@/lib/pricing";
 import { useStore } from "@/lib/store";
 
-const PAYMENTS = [
-  { id: "mtn", label: "MTN MoMo", sub: "Approve on your phone", color: "#ffcc00", momo: true },
-  { id: "telecel", label: "Telecel Cash", sub: "Approve on your phone", color: "#e60000", momo: true },
-  { id: "at", label: "AT Money", sub: "Approve on your phone", color: "#0057b8", momo: true },
-  { id: "card", label: "Card", sub: "Visa, Mastercard · via Paystack", color: "#121733" },
-  { id: "paypal", label: "PayPal", sub: "For international buyers", color: "#003087" },
-  { id: "wallet", label: "Apple / Google Pay", sub: "One tap", color: "#555" },
-  { id: "bnpl", label: "Pay in 4", sub: "Buy now, pay later · 0% interest", color: "#f5a54a" },
+type Method = { id: string; label: string; sub: string; color: string; momo?: boolean; online?: boolean; demoOnly?: boolean };
+const PAYMENTS: Method[] = [
+  { id: "mtn", label: "MTN MoMo", sub: "Approve on your phone", color: "#ffcc00", momo: true, online: true },
+  { id: "telecel", label: "Telecel Cash", sub: "Approve on your phone", color: "#e60000", momo: true, online: true },
+  { id: "at", label: "AT Money", sub: "Approve on your phone", color: "#0057b8", momo: true, online: true },
+  { id: "card", label: "Card", sub: "Visa, Mastercard, Verve", color: "#121733", online: true },
+  { id: "wallet", label: "Apple Pay", sub: "On supported devices", color: "#555", online: true },
+  { id: "bank", label: "Bank transfer", sub: "Pay into a one-time account", color: "#3a3290", online: true },
+  { id: "paypal", label: "PayPal", sub: "For international buyers", color: "#003087", demoOnly: true },
+  { id: "bnpl", label: "Pay in 4", sub: "Buy now, pay later · 0% interest", color: "#f5a54a", demoOnly: true },
   { id: "cod", label: "Cash on delivery", sub: "Pay the rider · cash or MoMo", color: "#2a2470" },
 ];
+
+type PaystackPopup = {
+  resumeTransaction: (
+    accessCode: string,
+    cb: { onSuccess: (t: { reference: string }) => void; onCancel: () => void; onError: (e: { message: string }) => void },
+  ) => void;
+};
+
+function loadPaystack(): Promise<new () => PaystackPopup> {
+  const w = window as unknown as { PaystackPop?: new () => PaystackPopup };
+  if (w.PaystackPop) return Promise.resolve(w.PaystackPop);
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://js.paystack.co/v2/inline.js";
+    s.onload = () => (w.PaystackPop ? resolve(w.PaystackPop) : reject(new Error("Paystack failed to load")));
+    s.onerror = () => reject(new Error("Couldn't reach Paystack. Check your connection."));
+    document.head.appendChild(s);
+  });
+}
 
 const SLOTS = ["Tomorrow · 9am–12pm", "Tomorrow · 12pm–4pm", "Tomorrow · 4pm–8pm", "Saturday · 10am–2pm"];
 const PINS = [
@@ -35,6 +56,8 @@ export default function Checkout() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [gateway, setGateway] = useState<{ paystack: boolean; live: boolean } | null>(null);
   const [street, setStreet] = useState("");
   const [pin, setPin] = useState(0);
   const [slot, setSlot] = useState(SLOTS[0]);
@@ -46,6 +69,9 @@ export default function Checkout() {
   const [coupon, setCoupon] = useState<string | null>(null);
 
   useEffect(() => setCoupon(sessionStorage.getItem("sv:coupon")), []);
+  useEffect(() => {
+    fetch("/api/checkout").then((r) => r.json()).then(setGateway).catch(() => setGateway({ paystack: false, live: false }));
+  }, []);
   useEffect(() => {
     if (ready && cart.length === 0 && !placing) router.replace("/cart");
   }, [ready, cart.length, placing, router]);
@@ -59,15 +85,14 @@ export default function Checkout() {
     if (step === 0) {
       if (name.trim().length < 2) return setErr("Please add your name.");
       if (!/^0\d{9}$/.test(phone.replace(/\s/g, ""))) return setErr("Phone should be 10 digits, e.g. 024 123 4567.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setErr("Add an email so we can send your receipt.");
       if (street.trim().length < 3) return setErr("Add a street or landmark so the rider can find you.");
     }
     if (step === 1 && method.momo && !/^0\d{9}$/.test((momo || phone).replace(/\s/g, ""))) return setErr("Enter the MoMo number to charge.");
     setStep((s) => s + 1);
   };
 
-  const place = async () => {
-    setPlacing(true);
-    await new Promise((r) => setTimeout(r, 1400)); // simulate payment intent + webhook confirmation
+  const finish = (reference: string, paymentState: "paid" | "cod" | "demo") => {
     const order = placeOrder({
       items: cart.map((i) => ({ ...i, price: getProduct(i.productId)!.price })),
       subtotal,
@@ -78,9 +103,62 @@ export default function Checkout() {
       payment: method.label,
       address: `${street}, ${PINS[pin].label}, Accra`,
       slot,
+      customer: { name: name.trim(), phone: phone.trim(), email: email.trim() },
+      reference,
+      paymentState,
     });
     sessionStorage.removeItem("sv:coupon");
     router.push(`/order/${order.id}`);
+  };
+
+  const place = async () => {
+    setErr("");
+    setPlacing(true);
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: cart.map((i) => ({ productId: i.productId, qty: i.qty })),
+          coupon,
+          coinsUsed,
+          email: email.trim(),
+          name: name.trim(),
+          phone: (momo || phone).replace(/\s/g, ""),
+          method: method.online ? method.id : "none",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Something went wrong.");
+
+      if (data.mode !== "paystack") {
+        if (method.id !== "cod") await new Promise((r) => setTimeout(r, 1200)); // simulated approval
+        return finish(data.reference, method.id === "cod" ? "cod" : "demo");
+      }
+
+      const Popup = await loadPaystack();
+      new Popup().resumeTransaction(data.accessCode, {
+        onSuccess: async ({ reference }) => {
+          const v = await fetch(`/api/payments/verify?reference=${encodeURIComponent(reference)}`).then((r) => r.json());
+          if (v.paid) finish(reference, "paid");
+          else {
+            setErr("We couldn't confirm that payment yet. If you were charged, contact support with reference " + reference + ".");
+            setPlacing(false);
+          }
+        },
+        onCancel: () => {
+          setErr("Payment cancelled. Your bag is still here.");
+          setPlacing(false);
+        },
+        onError: (e) => {
+          setErr(e.message || "Payment failed. Please try again.");
+          setPlacing(false);
+        },
+      });
+    } catch (e) {
+      setErr((e as Error).message);
+      setPlacing(false);
+    }
   };
 
   if (!ready || cart.length === 0) return <div className="min-h-screen" />;
@@ -113,6 +191,7 @@ export default function Checkout() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="text-sm font-medium">Full name<input className={`${input} mt-1.5`} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
                 <label className="text-sm font-medium">Phone<input className={`${input} mt-1.5`} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="024 123 4567" inputMode="tel" autoComplete="tel" /></label>
+                <label className="text-sm font-medium sm:col-span-2">Email for receipt<input className={`${input} mt-1.5`} value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="you@email.com" autoComplete="email" /></label>
                 <label className="text-sm font-medium sm:col-span-2">Street, house no. or landmark<input className={`${input} mt-1.5`} value={street} onChange={(e) => setStreet(e.target.value)} placeholder="12 Boundary Rd, opposite the Shell station" autoComplete="street-address" /></label>
               </div>
               <div>
@@ -144,11 +223,20 @@ export default function Checkout() {
 
           {step === 1 && (
             <>
+              {gateway && (
+                <p className={`rounded-2xl p-4 text-sm ${gateway.paystack ? "bg-emerald-50 text-emerald-900" : "bg-cream text-ink"}`}>
+                  {gateway.paystack
+                    ? gateway.live
+                      ? "Secure payments by Paystack."
+                      : "Paystack test mode: use a test card or test MoMo number. No real money moves."
+                    : "Demo mode: no payment is taken. Orders are simulated end to end."}
+                </p>
+              )}
               <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Payment method">
                 {PAYMENTS.map((m) => (
                   <button key={m.id} role="radio" aria-checked={pay === m.id} onClick={() => setPay(m.id)} className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 ${pay === m.id ? "border-ink bg-white shadow-lg" : "border-black/10 bg-white/60 hover:border-black/30"}`}>
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[10px] font-bold text-white" style={{ background: m.color, color: m.id === "mtn" ? "#000" : "#fff" }}>{m.label.slice(0, 2).toUpperCase()}</span>
-                    <span className="flex-1"><span className="block text-sm font-semibold">{m.label}</span><span className="text-xs text-mute">{m.sub}</span></span>
+                    <span className="flex-1"><span className="block text-sm font-semibold">{m.label}{m.demoOnly && <span className="ml-2 rounded bg-cream px-1.5 py-0.5 text-[10px] font-medium text-mute">Demo only</span>}</span><span className="text-xs text-mute">{m.sub}</span></span>
                     <span className={`h-5 w-5 rounded-full border-2 transition ${pay === m.id ? "border-[6px] border-flare" : "border-black/20"}`} />
                   </button>
                 ))}
@@ -159,7 +247,7 @@ export default function Checkout() {
                   <span className="mt-1.5 block text-xs font-normal text-mute">You&apos;ll get a prompt on this phone to approve with your PIN.</span>
                 </label>
               )}
-              {pay === "card" && <p className="rounded-2xl bg-cream p-4 text-sm">Card details are entered in the secure Paystack window on the next step. They never touch our servers.</p>}
+              {method.online && !method.momo && <p className="rounded-2xl bg-cream p-4 text-sm">You&apos;ll finish paying in Paystack&apos;s secure window. Card details never touch our servers.</p>}
               {pay === "bnpl" && <p className="rounded-2xl bg-cream p-4 text-sm">4 payments of <b>{cedi(Math.ceil(t.total / 4))}</b>, every 2 weeks. No interest when paid on time.</p>}
               <label className="flex cursor-pointer items-center justify-between rounded-2xl bg-forest p-5 text-white">
                 <span className="flex items-center gap-3">
@@ -199,7 +287,7 @@ export default function Checkout() {
             ) : (
               <Magnetic strength={0.2}>
                 <button onClick={place} disabled={placing} className="btn btn-primary !px-10 !py-4 disabled:opacity-70" data-cursor="Pay">
-                  {placing ? <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> {method.momo ? "Waiting for approval…" : "Processing…"}</> : <>Place order · {cedi(t.total)}</>}
+                  {placing ? <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> {method.momo ? "Waiting for approval…" : "Processing…"}</> : <>{method.id === "cod" ? "Place order" : "Pay"} · {cedi(t.total)}</>}
                 </button>
               </Magnetic>
             )}

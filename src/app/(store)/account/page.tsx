@@ -39,7 +39,7 @@ export default function Account() {
   };
 
   if (!ready) return <div className="min-h-screen" />;
-  const delivered = orders.filter((o) => statusIndex(o.placedAt, now) === 4);
+  const delivered = orders.filter((o) => statusIndex(o, now) === 4);
 
   return (
     <div className="mx-auto max-w-6xl px-6 pb-24 pt-36">
@@ -65,7 +65,7 @@ export default function Account() {
         ) : (
           <ul className="mt-4 space-y-3">
             {orders.map((o) => {
-              const s = statusIndex(o.placedAt, now);
+              const s = statusIndex(o, now);
               return (
                 <li key={o.id}>
                   <Link href={`/order/${o.id}`} className="group flex flex-wrap items-center gap-4 rounded-3xl bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-lg">

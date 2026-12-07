@@ -36,7 +36,7 @@ export default function Footer() {
           {[
             ["Shop", [["/shop", "All products"], ["/shop?deals=flash", "Flash sales"], ["/shop?sort=newest", "New in"], ["/rewards#mystery", "Mystery boxes"]]],
             ["Account", [["/account", "Orders & tracking"], ["/wishlist", "Wishlist"], ["/rewards", "ShopCoins"], ["/account#returns", "Returns"]]],
-            ["Company", [["/seller", "Sell on ShopVerse"], ["/admin", "Admin"], ["/account#help", "Help centre"], ["/account#privacy", "Privacy"]]],
+            ["Company", [["/manage", "Shop manager"], ["/account#help", "Help centre"], ["/account#privacy", "Privacy"]]],
           ].map(([h, links]) => (
             <div key={h as string}>
               <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-white/40">{h as string}</p>

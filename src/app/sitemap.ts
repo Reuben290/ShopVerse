@@ -5,7 +5,7 @@ const BASE = "https://shopverse.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...["", "/shop", "/rewards", "/seller"].map((p) => ({ url: BASE + p, changeFrequency: "daily" as const })),
+    ...["", "/shop", "/rewards"].map((p) => ({ url: BASE + p, changeFrequency: "daily" as const })),
     ...products.map((p) => ({ url: `${BASE}/product/${p.id}`, changeFrequency: "weekly" as const })),
   ];
 }
